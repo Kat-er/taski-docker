@@ -1,20 +1,17 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'default_key')
 
-DEBUG = True
+DEBUG = (os.getenv('DEBUG', 'False').upper() == 'TRUE')
 
-ALLOWED_HOSTS = ['localhost', '89.169.130.138', 'kater.zapto.org']
-CSRF_TRUSTED_ORIGINS = [
-    'http://kater.zapto.org',
-    'https://kater.zapto.org',
-    'http://89.169.130.138',
-    'https://89.169.130.138'
-]
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS','http://').split(' ')
 
+CSRF_TRUSTED_ORIGINS = os.getenv('CSRF_TRUSTED_ORIGINS','http://').split(' ')
 
 # Application definition
 
